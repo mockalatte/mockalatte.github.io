@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mockalatte — Brew your mocks. Serve your APIs.</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <meta name="description" content="Mockalatte is a cozy, developer-friendly API Mock Server Manager. Spin up local mock servers, tweak responses in seconds, and test endpoints in one workspace.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand-link" aria-label="Mockalatte Home">
+        <img
+          src="./assets/img/logo-horizontal.png"
+          alt="Mockalatte"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+        >
+        <span class="brand-fallback"><span class="mocka">mocka</span><span class="latte">latte</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#why">Why Mockalatte</a>
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#preview" class="btn btn-primary btn-sm">Try Interactive Preview</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#why">Why Mockalatte</a>
+      <a href="#features">Features</a>
+      <a href="#preview">Preview</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#preview" class="btn btn-primary btn-sm">Try Interactive Preview</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-brand-center">
+          <img
+            src="./assets/img/logo-stacked.png"
+            alt="Mockalatte — Brew your mocks. Serve your APIs."
+            class="hero-logo-stacked"
+            onerror="this.parentElement.style.display='none';"
+          >
+        </div>
+
+        <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>API Mock Server Manager</span>
+          </div>
+          <h1>Brew your mocks.<br><span class="accent">Serve your APIs.</span></h1>
+          <p class="hero-sub">
+            Stop waiting on backend APIs. Spin up local mock servers, tweak responses in seconds, and test your endpoints in one cozy workspace.
+          </p>
+          <div class="hero-cta">
+            <a href="#preview" class="btn btn-primary">See Interactive Preview</a>
+            <a href="#features" class="btn btn-outline">Explore Features</a>
+          </div>
+          <div class="hero-highlights">
+            <span>&#10003; Dedicated port per project</span>
+            <span>&#10003; Dynamic JSON templates</span>
+            <span>&#10003; Built-in Playground &amp; Logs</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Mockalatte Editor Snippet">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-url">http://localhost:9001</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="endpoint-row">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span class="method-pill method-get">GET</span>
+                <code class="mono" style="font-size:0.85rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">/api/v1/products/[0-9]+</code>
+              </div>
+              <span class="status-pill">200 OK</span>
+            </div>
+<pre class="code-block">{
+  <span class="code-key">"requestId"</span>: <span class="code-tpl">"{{randomValue type='UUID'}}"</span>,
+  <span class="code-key">"name"</span>: <span class="code-str">"Caramel Oat Latte"</span>,
+  <span class="code-key">"price"</span>: 42000,
+  <span class="code-key">"inStock"</span>: <span class="code-tpl">{{randomInt lower=10 upper=99}}</span>,
+  <span class="code-key">"servedAt"</span>: <span class="code-tpl">"{{now format='yyyy-MM-dd HH:mm:ss'}}"</span>
+}</pre>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY MOCKALATTE -->
+    <section id="why" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Why Mockalatte</span>
+          <h2>Keep building even when the API isn't ready</h2>
+          <p>No more hardcoded dummy objects in your frontend code or messy JSON files scattered across folders.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Unblock your team fast</h3>
+            <p>Backend still in progress? Agree on the JSON contract, spin up a mock in 30 seconds, and keep shipping.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Everything in one clean UI</h3>
+            <p>Manage multiple projects, ports, request rules, and response payloads in one place instead of editing raw config files.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Test errors &amp; slow networks</h3>
+            <p>Simulate <span class="inline-code">404</span>, <span class="inline-code">500</span>, auth failures, or a 2-second delay with a single click—before your users ever see them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Features</span>
+          <h2>Simple on the surface, flexible underneath</h2>
+          <p>Built around real day-to-day API testing workflows—without overwhelming you with clutter.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Multi-Project &amp; Ports</h3>
+            <p>Group mocks by service like <span class="inline-code">product</span> or <span class="inline-code">payment</span>. Each project runs on its own local port with one-click Base URL copy.</p>
+          </article>
+
+          <article class="card">
+            <h3>Smart Request Matching</h3>
+            <p>Match exact paths or regex with built-in Regex Helpers, plus query params, headers, auth presets, and JSON body patterns.</p>
+          </article>
+
+          <article class="card">
+            <h3>Dynamic Responses</h3>
+            <p>Insert <span class="inline-code">{{randomValue}}</span>, <span class="inline-code">{{randomInt}}</span>, or <span class="inline-code">{{now}}</span> so your mock feels like a live server.</p>
+          </article>
+
+          <article class="card">
+            <h3>Built-in Playground &amp; cURL</h3>
+            <p>Send test requests right inside the editor, inspect the returned JSON, and copy the ready-to-run <span class="inline-code">cURL</span> command.</p>
+          </article>
+
+          <article class="card">
+            <h3>Live Request Logs</h3>
+            <p>See every incoming request, matched status code, and payload in real time so debugging takes seconds.</p>
+          </article>
+
+          <article class="card">
+            <h3>Team &amp; Role Access</h3>
+            <p>Share projects across your team and assign <span class="inline-code">Admin</span> or <span class="inline-code">Developer</span> roles cleanly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PREVIEW -->
+    <section id="preview" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Interactive Preview</span>
+          <h2>Take a quick peek inside Mockalatte</h2>
+          <p>Switch tabs below to see how editing a mock, testing it in the Playground, and checking Request Logs work together.</p>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-tabs">
+            <div class="tab-list" role="tablist" aria-label="Workspace Preview Tabs">
+              <button type="button" class="tab-btn active" data-preview-tab="editor">Mock Editor</button>
+              <button type="button" class="tab-btn" data-preview-tab="playground">Playground</button>
+              <button type="button" class="tab-btn" data-preview-tab="logs">Request Logs</button>
+            </div>
+            <span class="window-url">Project: product · localhost:9001</span>
+          </div>
+
+          <!-- PANE 1: MOCK EDITOR -->
+          <div class="preview-pane active" data-preview-pane="editor">
+            <div class="meta-grid">
+              <div class="meta-box">
+                <div class="meta-label">Method</div>
+                <div class="meta-value"><span class="method-pill method-get">GET</span></div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label">Status</div>
+                <div class="meta-value">200 OK</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label">Fixed Delay</div>
+                <div class="meta-value">120 ms</div>
+              </div>
+              <div class="meta-box">
+                <div class="meta-label">Match Type</div>
+                <div class="meta-value">urlPathPattern</div>
+              </div>
+            </div>
+<pre class="code-block">{
+  <span class="code-key">"requestId"</span>: <span class="code-tpl">"{{randomValue type='UUID'}}"</span>,
+  <span class="code-key">"productId"</span>: 42,
+  <span class="code-key">"name"</span>: <span class="code-str">"Caramel Oat Latte"</span>,
+  <span class="code-key">"price"</span>: 42000,
+  <span class="code-key">"inStock"</span>: <span class="code-tpl">{{randomInt lower=10 upper=99}}</span>,
+  <span class="code-key">"servedAt"</span>: <span class="code-tpl">"{{now format='yyyy-MM-dd HH:mm:ss'}}"</span>
+}</pre>
+          </div>
+
+          <!-- PANE 2: PLAYGROUND -->
+          <div class="preview-pane" data-preview-pane="playground">
+            <div class="playground-bar">
+              <span class="method-pill method-get">GET</span>
+              <div class="playground-url">http://localhost:9001/api/v1/products/42</div>
+              <button type="button" id="simSendBtn" class="btn btn-primary btn-sm">Send Request</button>
+            </div>
+
+            <div class="curl-strip">
+              <code id="curlCommand">curl -X GET "http://localhost:9001/api/v1/products/42" -H "Accept: application/json"</code>
+              <button type="button" id="copyCurlBtn" class="btn btn-soft btn-sm">Copy cURL</button>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Response Preview</span>
+              <span id="simStatusBadge" class="status-pill">200 OK · 120 ms</span>
+            </div>
+<pre id="simPlaygroundResult" class="code-block">{
+  "requestId": "9f3c7c2e-8a1b-4d4a-9e22-3b7c1a54f110",
+  "productId": 42,
+  "name": "Caramel Oat Latte",
+  "price": 42000,
+  "inStock": 64,
+  "servedAt": "2026-12-02 15:45:00"
+}</pre>
+          </div>
+
+          <!-- PANE 3: REQUEST LOGS -->
+          <div class="preview-pane" data-preview-pane="logs">
+            <table class="log-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Path</th>
+                  <th>Status</th>
+                  <th>Matched Mock</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="method-pill method-get">GET</span></td>
+                  <td class="mono">/api/v1/products/42</td>
+                  <td><span class="status-pill">200</span></td>
+                  <td>Get Product Detail</td>
+                  <td class="mono" style="color:var(--text-secondary);">120 ms</td>
+                </tr>
+                <tr>
+                  <td><span class="method-pill method-post">POST</span></td>
+                  <td class="mono">/api/v1/orders</td>
+                  <td><span class="status-pill">201</span></td>
+                  <td>Create Coffee Order</td>
+                  <td class="mono" style="color:var(--text-secondary);">48 ms</td>
+                </tr>
+                <tr>
+                  <td><span class="method-pill method-put">PUT</span></td>
+                  <td class="mono">/api/v1/products/42</td>
+                  <td><span class="status-pill">200</span></td>
+                  <td>Update Product Stock</td>
+                  <td class="mono" style="color:var(--text-secondary);">35 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">How It Works</span>
+          <h2>Up and running in three quick steps</h2>
+          <p>No steep learning curve. Pick a port, define your response, and start calling your mock API.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Create a Project</h3>
+            <p>Give your service a name and pick a local port like <span class="inline-code">9001</span>.</p>
+          </article>
+
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Design Your Mock</h3>
+            <p>Choose the HTTP method, path, status code, and JSON body—static or dynamic.</p>
+          </article>
+
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Test &amp; Ship</h3>
+            <p>Try it in the built-in Playground or point your frontend app straight to the mock URL.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-box">
+          <img
+            src="./assets/img/logo-stacked.png"
+            alt="Mockalatte — Brew your mocks. Serve your APIs."
+            class="cta-logo-stacked"
+            onerror="this.style.display='none';"
+          >
+          <h2>Ready to brew your first mock?</h2>
+          <p>Warm, clean, and built to keep your API workflow moving without the usual friction.</p>
+          <a href="#preview" class="btn btn-primary">Back to Interactive Preview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img
+          src="./assets/img/logo-horizontal.png"
+          alt="Mockalatte"
+          style="height: 32px; width: auto; display: block;"
+          onerror="this.style.display='none';"
+        >
+        <span>&copy; 2026 Mockalatte. Brew your mocks. Serve your APIs.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#why">Why Mockalatte</a>
+        <a href="#features">Features</a>
+        <a href="#preview">Preview</a>
+        <a href="#how-it-works">How It Works</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
