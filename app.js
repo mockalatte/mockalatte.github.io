@@ -79,24 +79,25 @@
     });
   }
 
-  // Copy cURL button
-  const copyCurlBtn = document.getElementById('copyCurlBtn');
-  const curlCommand = document.getElementById('curlCommand');
+  // Reusable clipboard copy helper
+  function bindCopyButton(btnId, sourceId, defaultLabel) {
+    const btn = document.getElementById(btnId);
+    const source = document.getElementById(sourceId);
+    if (!btn || !source) return;
 
-  if (copyCurlBtn && curlCommand) {
-    copyCurlBtn.addEventListener('click', async () => {
+    btn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(curlCommand.textContent.trim());
-        copyCurlBtn.textContent = 'Copied!';
-        setTimeout(() => {
-          copyCurlBtn.textContent = 'Copy cURL';
-        }, 1600);
+        await navigator.clipboard.writeText(source.textContent.trim());
+        btn.textContent = 'Copied!';
       } catch {
-        copyCurlBtn.textContent = 'Copy failed';
-        setTimeout(() => {
-          copyCurlBtn.textContent = 'Copy cURL';
-        }, 1600);
+        btn.textContent = 'Copy failed';
       }
+      setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 1600);
     });
   }
+
+  bindCopyButton('copyCurlBtn', 'curlCommand', 'Copy cURL');
+  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy');
 })();

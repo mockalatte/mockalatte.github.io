@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mockalatte — Brew your mocks. Serve your APIs.</title>
+  <title>Mockalatte - Brew your mocks. Serve your APIs.</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <meta name="description" content="Mockalatte is a cozy, developer-friendly API Mock Server Manager. Spin up local mock servers, tweak responses in seconds, and test endpoints in one workspace.">
   <link rel="stylesheet" href="./styles.css">
@@ -27,9 +27,11 @@
         <a href="#features">Features</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#quick-start">Quick Start</a>
       </nav>
 
       <div class="nav-actions">
+        <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
         <a href="#preview" class="btn btn-primary btn-sm">Try Interactive Preview</a>
       </div>
 
@@ -53,6 +55,8 @@
       <a href="#features">Features</a>
       <a href="#preview">Preview</a>
       <a href="#how-it-works">How It Works</a>
+      <a href="#quick-start">Quick Start</a>
+      <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
       <a href="#preview" class="btn btn-primary btn-sm">Try Interactive Preview</a>
     </div>
   </header>
@@ -64,7 +68,7 @@
         <div class="hero-brand-center">
           <img
             src="./assets/img/logo-stacked.png"
-            alt="Mockalatte — Brew your mocks. Serve your APIs."
+            alt="Mockalatte - Brew your mocks. Serve your APIs."
             class="hero-logo-stacked"
             onerror="this.parentElement.style.display='none';"
           >
@@ -73,12 +77,11 @@
         <div class="hero-grid">
         <div>
           <div class="hero-badge">
-            <span class="hero-dot" aria-hidden="true"></span>
             <span>API Mock Server Manager</span>
           </div>
-          <h1>Brew your mocks.<br><span class="accent">Serve your APIs.</span></h1>
+          <h1>Spin up API mocks.<br><span class="accent">Ship without waiting.</span></h1>
           <p class="hero-sub">
-            Stop waiting on backend APIs. Spin up local mock servers, tweak responses in seconds, and test your endpoints in one cozy workspace.
+            Self-hosted mock servers for your frontend, backend, and third-party integrations. Tweak responses in seconds and test edge cases without waiting on anyone.
           </p>
           <div class="hero-cta">
             <a href="#preview" class="btn btn-primary">See Interactive Preview</a>
@@ -125,7 +128,7 @@
         <div class="section-head">
           <span class="section-eyebrow">Why Mockalatte</span>
           <h2>Keep building even when the API isn't ready</h2>
-          <p>No more hardcoded dummy objects in your frontend code or messy JSON files scattered across folders.</p>
+          <p>No more hardcoded stubs in your frontend or backend services, or messy JSON fixtures scattered across folders.</p>
         </div>
 
         <div class="grid-3">
@@ -137,7 +140,7 @@
               </svg>
             </div>
             <h3>Unblock your team fast</h3>
-            <p>Backend still in progress? Agree on the JSON contract, spin up a mock in 30 seconds, and keep shipping.</p>
+            <p>Don't wait on unfinished services or third-party APIs with no sandbox. Agree on the JSON contract, spin up a mock in seconds, and keep shipping.</p>
           </article>
 
           <article class="card">
@@ -161,7 +164,7 @@
               </svg>
             </div>
             <h3>Test errors &amp; slow networks</h3>
-            <p>Simulate <span class="inline-code">404</span>, <span class="inline-code">500</span>, auth failures, or a 2-second delay with a single click—before your users ever see them.</p>
+            <p>Simulate <span class="inline-code">404</span>, <span class="inline-code">500</span>, auth failures, or a 2-second delay with a single click, before your users ever see them.</p>
           </article>
         </div>
       </div>
@@ -173,13 +176,13 @@
         <div class="section-head">
           <span class="section-eyebrow">Features</span>
           <h2>Simple on the surface, flexible underneath</h2>
-          <p>Built around real day-to-day API testing workflows—without overwhelming you with clutter.</p>
+          <p>Built around real day-to-day API testing workflows, without overwhelming you with clutter.</p>
         </div>
 
         <div class="grid-3">
           <article class="card">
             <h3>Multi-Project &amp; Ports</h3>
-            <p>Group mocks by service like <span class="inline-code">product</span> or <span class="inline-code">payment</span>. Each project runs on its own local port with one-click Base URL copy.</p>
+            <p>Organize mocks into isolated projects, each running on its own dedicated port with instant start/stop control and zero restarts.</p>
           </article>
 
           <article class="card">
@@ -340,37 +343,89 @@
           <article class="card">
             <div class="step-num">1</div>
             <h3>Create a Project</h3>
-            <p>Give your service a name and pick a local port like <span class="inline-code">9001</span>.</p>
+            <p>Give your service a name and pick a port like <span class="inline-code">9001</span>.</p>
           </article>
 
           <article class="card">
             <div class="step-num">2</div>
             <h3>Design Your Mock</h3>
-            <p>Choose the HTTP method, path, status code, and JSON body—static or dynamic.</p>
+            <p>Choose the HTTP method, path, status code, and static or dynamic JSON body.</p>
           </article>
 
           <article class="card">
             <div class="step-num">3</div>
             <h3>Test &amp; Ship</h3>
-            <p>Try it in the built-in Playground or point your frontend app straight to the mock URL.</p>
+            <p>Try it in the built-in Playground or point your frontend, backend service, or integration tests straight to the mock URL.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK START & TECH STACK -->
+    <section id="quick-start" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Quick Start</span>
+          <h2>Run Mockalatte anywhere in under a minute</h2>
+          <p>Self-hosted, lightweight, and backed by WireMock 3.9.1 with embedded H2 persistence. No external database required.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="quick-head">
+              <div>
+                <h3>1. Clone &amp; Start Server</h3>
+                <p class="quick-sub">Requires <strong>Java 17+</strong> and <strong>Maven</strong>.</p>
+              </div>
+              <button type="button" id="copyQuickStartBtn" class="btn btn-soft btn-sm">Copy</button>
+            </div>
+<pre id="quickStartCmd" class="code-block">git clone https://github.com/singgihcperdana/mockalatte.git
+cd mockalatte
+mvn spring-boot:run</pre>
+            <p class="quick-note">
+              Once running, open the dashboard at <span class="inline-code">http://localhost:8080</span>.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>2. Default Setup &amp; Stack</h3>
+            <p style="margin-bottom: 14px;">Out of the box, Mockalatte seeds an admin account and two ready-to-use mock ports:</p>
+            <ul class="spec-list">
+              <li><span>Manager UI</span><code>http://localhost:8080</code></li>
+              <li><span>Default Login</span><code>admin / admin123</code></li>
+              <li><span>Seeded Ports</span><code>service1 (8081), service2 (8089)</code></li>
+              <li><span>Persistence</span><code>Embedded H2 (./data/wiremock-manager)</code></li>
+              <li><span>REST API</span><code>/api/ports · /api/stubs · /api/requests</code></li>
+            </ul>
+            <div class="tech-pills" aria-label="Technology Stack">
+              <span class="tech-pill">Java 17</span>
+              <span class="tech-pill">Spring Boot 3.3.5</span>
+              <span class="tech-pill">WireMock 3.9.1</span>
+              <span class="tech-pill">Spring Security</span>
+              <span class="tech-pill">H2 Database</span>
+              <span class="tech-pill">Vanilla JS</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- BOTTOM CTA -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="container">
         <div class="cta-box">
           <img
             src="./assets/img/logo-stacked.png"
-            alt="Mockalatte — Brew your mocks. Serve your APIs."
+            alt="Mockalatte - Brew your mocks. Serve your APIs."
             class="cta-logo-stacked"
             onerror="this.style.display='none';"
           >
           <h2>Ready to brew your first mock?</h2>
           <p>Warm, clean, and built to keep your API workflow moving without the usual friction.</p>
-          <a href="#preview" class="btn btn-primary">Back to Interactive Preview</a>
+          <div class="cta-actions">
+            <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+            <a href="#preview" class="btn btn-outline">Back to Interactive Preview</a>
+          </div>
         </div>
       </div>
     </section>
@@ -393,6 +448,8 @@
         <a href="#features">Features</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#quick-start">Quick Start</a>
+        <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
