@@ -574,6 +574,26 @@ code,
   display: block;
 }
 
+.preview-caption {
+  margin: 0 0 16px;
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+}
+
+.preview-shot-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-app);
+  box-shadow: var(--shadow-sm);
+}
+
+.preview-shot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .meta-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
