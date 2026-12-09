@@ -201,13 +201,13 @@
           </article>
 
           <article class="card">
-            <h3>Live Request Logs</h3>
-            <p>See every incoming request, matched status code, and payload in real time so debugging takes seconds.</p>
+            <h3>Global Request Logs</h3>
+            <p>Filter matched and unmatched traffic across all projects or by mock, with optional 5s auto-refresh and daily JSONL logs.</p>
           </article>
 
           <article class="card">
             <h3>Team &amp; Role Access</h3>
-            <p>Share projects across your team and assign <span class="inline-code">Admin</span> or <span class="inline-code">Developer</span> roles cleanly.</p>
+            <p>Assign <span class="inline-code">ADMIN</span> and <span class="inline-code">DEVELOPER</span> roles with per-project access control across your team.</p>
           </article>
         </div>
       </div>
@@ -367,15 +367,15 @@
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
           <h2>Run Mockalatte anywhere in under a minute</h2>
-          <p>Self-hosted, lightweight, and backed by WireMock 3.9.1 with embedded H2 persistence. No external database required.</p>
+          <p>Self-hosted, 100% offline-ready, and backed by WireMock 3.10.0. Runs with embedded H2 out of the box, or connects to PostgreSQL, MySQL, or SQL Server.</p>
         </div>
 
         <div class="grid-2">
           <article class="card">
             <div class="quick-head">
               <div>
-                <h3>1. Clone &amp; Start Server</h3>
-                <p class="quick-sub">Requires <strong>Java 17+</strong> and <strong>Maven</strong>.</p>
+                <h3>1. Run from Source or Release</h3>
+                <p class="quick-sub">Requires <strong>Java 21+</strong> (and Maven if building from source).</p>
               </div>
               <button type="button" id="copyQuickStartBtn" class="btn btn-soft btn-sm">Copy</button>
             </div>
@@ -383,27 +383,27 @@
 cd mockalatte
 mvn spring-boot:run</pre>
             <p class="quick-note">
-              Once running, open the dashboard at <span class="inline-code">http://localhost:8080</span>.
+              Or download the JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" style="color: var(--brand-primary); font-weight: 600; text-decoration: underline;">GitHub Releases</a>, then open <span class="inline-code">http://localhost:9090</span>.
             </p>
           </article>
 
           <article class="card">
             <h3>2. Default Setup &amp; Stack</h3>
-            <p style="margin-bottom: 14px;">Out of the box, Mockalatte seeds an admin account and two ready-to-use mock ports:</p>
+            <p style="margin-bottom: 14px;">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs locally:</p>
             <ul class="spec-list">
-              <li><span>Manager UI</span><code>http://localhost:8080</code></li>
+              <li><span>Manager UI</span><code>http://localhost:9090</code></li>
               <li><span>Default Login</span><code>admin / admin123</code></li>
-              <li><span>Seeded Ports</span><code>service1 (8081), service2 (8089)</code></li>
-              <li><span>Persistence</span><code>Embedded H2 (./data/wiremock-manager)</code></li>
-              <li><span>REST API</span><code>/api/ports · /api/stubs · /api/requests</code></li>
+              <li><span>Database Profiles</span><code>h2 (default) · postgres · mysql · sqlserver</code></li>
+              <li><span>Data &amp; Logs</span><code>./data/db/mockalatte · ./data/logs</code></li>
+              <li><span>REST API</span><code>/api/projects · /api/logs · /api/users</code></li>
             </ul>
             <div class="tech-pills" aria-label="Technology Stack">
-              <span class="tech-pill">Java 17</span>
-              <span class="tech-pill">Spring Boot 3.3.5</span>
-              <span class="tech-pill">WireMock 3.9.1</span>
+              <span class="tech-pill">Java 21</span>
+              <span class="tech-pill">Spring Boot 3.4</span>
+              <span class="tech-pill">WireMock 3.10.0</span>
               <span class="tech-pill">Spring Security</span>
-              <span class="tech-pill">H2 Database</span>
-              <span class="tech-pill">Vanilla JS</span>
+              <span class="tech-pill">Multi-DB</span>
+              <span class="tech-pill">100% Offline UI</span>
             </div>
           </article>
         </div>
