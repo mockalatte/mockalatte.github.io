@@ -227,7 +227,7 @@ code,
   display: flex;
 }
 
-.mobile-nav a {
+.mobile-nav a:not(.btn) {
   font-weight: 500;
   color: var(--text-secondary);
   padding: 6px 0;
@@ -235,21 +235,21 @@ code,
 
 /* ==================== HERO ==================== */
 .hero {
-  padding: 48px 0 72px;
+  padding: 28px 0 56px;
   background-color: var(--bg-app);
 }
 
 .hero-brand-center {
   position: relative;
   text-align: center;
-  padding: 12px 0 8px;
-  margin-bottom: 48px;
+  padding: 4px 0 0;
+  margin-bottom: 24px;
 }
 
 .hero-logo-stacked {
   position: relative;
   z-index: 1;
-  max-width: 300px;
+  max-width: 210px;
   width: 100%;
   height: auto;
   display: block;
@@ -388,6 +388,8 @@ code,
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .method-get {
@@ -413,6 +415,8 @@ code,
   border-radius: 6px;
   background: var(--sem-green-bg);
   color: var(--sem-green-text);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .code-block {
@@ -479,6 +483,7 @@ code,
 }
 
 .card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -770,7 +775,8 @@ code,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   padding: 9px 0;
   border-bottom: 1px solid var(--border);
   font-size: 0.875rem;
