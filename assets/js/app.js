@@ -54,5 +54,4 @@
   }
 
   bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy');
-  bindCopyButton('copyHeroJsonBtn', 'heroJsonSnippet', 'Copy JSON');
 })();

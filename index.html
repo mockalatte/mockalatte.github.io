@@ -79,46 +79,17 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-badge">
-              <span>Self-Hosted WireMock UI</span>
-            </div>
-            <h1>Brew your mocks.<br><span class="accent">Ship without waiting.</span></h1>
-            <p class="hero-sub">
-              Run isolated mock ports, edit dynamic JSON responses, and debug requests in one local UI.
-            </p>
-            <div class="hero-cta">
-              <a href="#quick-start" class="btn btn-primary">Run Locally</a>
-              <a href="#preview" class="btn btn-outline">See Workspace</a>
-            </div>
+        <div class="hero-center">
+          <div class="hero-badge">
+            <span>Self-Hosted WireMock UI</span>
           </div>
-
-          <div class="hero-card" aria-label="Mockalatte Editor Snippet">
-            <div class="window-bar">
-              <div class="server-status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span class="mono">localhost:9001</span>
-                <span class="status-tag">RUNNING</span>
-              </div>
-              <button type="button" id="copyHeroJsonBtn" class="btn btn-soft btn-xs">Copy JSON</button>
-            </div>
-            <div class="hero-card-body">
-              <div class="endpoint-row">
-                <div class="endpoint-left">
-                  <span class="method-pill method-get">GET</span>
-                  <code class="mono endpoint-path">/api/v1/products/[0-9]+</code>
-                </div>
-                <span class="status-pill">200 OK</span>
-              </div>
-<pre id="heroJsonSnippet" class="code-block">{
-  <span class="code-key">"requestId"</span>: <span class="code-tpl">"{{randomValue type='UUID'}}"</span>,
-  <span class="code-key">"name"</span>: <span class="code-str">"Caramel Oat Latte"</span>,
-  <span class="code-key">"price"</span>: 42000,
-  <span class="code-key">"inStock"</span>: <span class="code-tpl">{{randomInt lower=10 upper=99}}</span>,
-  <span class="code-key">"servedAt"</span>: <span class="code-tpl">"{{now format='yyyy-MM-dd HH:mm:ss'}}"</span>
-}</pre>
-            </div>
+          <h1>Brew your mocks.<br><span class="accent">Ship without waiting.</span></h1>
+          <p class="hero-sub">
+            Run isolated mock ports, edit dynamic JSON responses, and debug requests in one self-hosted UI.
+          </p>
+          <div class="hero-cta">
+            <a href="#quick-start" class="btn btn-primary">Quick Start</a>
+            <a href="#preview" class="btn btn-outline">See Workspace</a>
           </div>
         </div>
       </div>
@@ -163,7 +134,7 @@
         <div class="section-head">
           <span class="section-eyebrow">What's Inside</span>
           <h2>Built for daily API mocking</h2>
-          <p>Everything needed for local development, integration testing, and team-wide mock servers.</p>
+          <p>Everything needed for API development, integration testing, and shared team mock servers.</p>
         </div>
 
         <div class="bento-grid">
@@ -337,7 +308,7 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
-          <h2>Run locally in under a minute</h2>
+          <h2>Run in under a minute</h2>
           <p>Self-hosted, 100% offline-ready, and backed by WireMock 3.10.0. Starts with embedded H2 out of the box, or connects to PostgreSQL, MySQL, or SQL Server.</p>
         </div>
 
@@ -360,7 +331,7 @@ mvn spring-boot:run</pre>
 
           <article class="card">
             <h3>2. Default Setup &amp; Stack</h3>
-            <p class="stack-intro">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs locally:</p>
+            <p class="stack-intro">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs on disk:</p>
             <ul class="spec-list">
               <li><span>Manager UI</span><code>http://localhost:9090</code></li>
               <li><span>Default Login</span><code>admin / admin123</code></li>
