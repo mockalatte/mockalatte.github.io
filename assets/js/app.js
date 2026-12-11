@@ -40,18 +40,32 @@
     const source = document.getElementById(sourceId);
     if (!btn || !source) return;
 
+    const isIconBtn = Boolean(btn.querySelector('.icon-copy'));
+
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
-        btn.textContent = 'Copied!';
+        if (isIconBtn) {
+          btn.classList.add('is-copied');
+          btn.setAttribute('title', 'Copied!');
+        } else {
+          btn.textContent = 'Copied!';
+        }
       } catch {
-        btn.textContent = 'Copy failed';
+        if (!isIconBtn) {
+          btn.textContent = 'Copy failed';
+        }
       }
       setTimeout(() => {
-        btn.textContent = defaultLabel;
+        if (isIconBtn) {
+          btn.classList.remove('is-copied');
+          btn.setAttribute('title', defaultLabel);
+        } else {
+          btn.textContent = defaultLabel;
+        }
       }, 1600);
     });
   }
 
-  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy');
+  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
 })();

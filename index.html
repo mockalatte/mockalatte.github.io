@@ -101,7 +101,7 @@
         <div class="section-head">
           <span class="section-eyebrow">Why Mockalatte</span>
           <h2>Stop maintaining scattered JSON fixtures</h2>
-          <p>Replace hardcoded frontend stubs and hand-edited WireMock mapping files with one shared workspace.</p>
+          <p>Replace hardcoded API stubs and hand-edited WireMock mapping files with one shared workspace.</p>
         </div>
 
         <div class="compare-grid">
@@ -109,7 +109,7 @@
             <div class="compare-label">Without Mockalatte</div>
             <h3>Waiting on APIs or wrestling config files</h3>
             <ul class="compare-list">
-              <li>Frontend and QA stall whenever an upstream service or partner sandbox is unfinished.</li>
+              <li>Frontend, backend, and QA stall whenever an upstream service or partner sandbox is unfinished.</li>
               <li>Raw WireMock mapping files pile up in folders and require manual restarts on port conflicts.</li>
               <li>Reproducing <span class="inline-code">404</span>, <span class="inline-code">500</span>, or slow network timeouts means temporarily hacking app code.</li>
             </ul>
@@ -319,34 +319,35 @@
                 <h3>1. Run from Source or Release</h3>
                 <p class="quick-sub">Requires <strong>Java 21+</strong> (and Maven if building from source).</p>
               </div>
-              <button type="button" id="copyQuickStartBtn" class="btn btn-soft btn-sm">Copy</button>
             </div>
+            <div class="code-wrap">
+              <button type="button" id="copyQuickStartBtn" class="code-copy-btn" aria-label="Copy command" title="Copy command">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
 <pre id="quickStartCmd" class="code-block">git clone https://github.com/singgihcperdana/mockalatte.git
 cd mockalatte
 mvn spring-boot:run</pre>
+            </div>
             <p class="quick-note">
               Or download the JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>, then open <span class="inline-code">http://localhost:9090</span>.
             </p>
           </article>
 
           <article class="card">
-            <h3>2. Default Setup &amp; Stack</h3>
+            <h3>2. Default Setup</h3>
             <p class="stack-intro">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs on disk:</p>
             <ul class="spec-list">
               <li><span>Manager UI</span><code>http://localhost:9090</code></li>
               <li><span>Default Login</span><code>admin / admin123</code></li>
               <li><span>Database Profiles</span><code>h2 (default) · postgres · mysql · sqlserver</code></li>
               <li><span>Data &amp; Logs</span><code>./data/db/mockalatte · ./data/logs</code></li>
-              <li><span>REST API</span><code>/api/projects · /api/logs · /api/users</code></li>
             </ul>
-            <div class="tech-pills" aria-label="Technology Stack">
-              <span class="tech-pill">Java 21</span>
-              <span class="tech-pill">Spring Boot 3.4</span>
-              <span class="tech-pill">WireMock 3.10.0</span>
-              <span class="tech-pill">Spring Security</span>
-              <span class="tech-pill">Multi-DB</span>
-              <span class="tech-pill">100% Offline UI</span>
-            </div>
           </article>
         </div>
       </div>
