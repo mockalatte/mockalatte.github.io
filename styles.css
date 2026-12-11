@@ -298,21 +298,6 @@ code,
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 28px;
-}
-
-.hero-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.hero-highlights span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 /* Hero Mini Window */
@@ -792,13 +777,16 @@ code,
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  padding-top: 8px;
+  gap: 20px;
 }
 
 .step-item {
-  border-top: 2px solid var(--border-strong);
-  padding-top: 20px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .step-item h3 {
@@ -816,9 +804,14 @@ code,
 .step-num {
   display: inline-block;
   font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--brand-accent);
-  margin-bottom: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--brand-primary);
+  background: var(--accent-soft);
+  border: 1px solid rgba(198, 139, 89, 0.4);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 12px;
 }
 
 /* ==================== QUICK START ==================== */
