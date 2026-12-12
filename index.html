@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261212b">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -316,32 +316,68 @@
           <article class="card">
             <div class="quick-head">
               <div>
-                <h3>1. Run from Source or Release</h3>
-                <p class="quick-sub">Requires <strong>Java 21+</strong> (and Maven if building from source).</p>
+                <h3>1. Start Mockalatte</h3>
+                <p class="quick-sub">Run with <strong>Docker</strong> or <strong>Java 21+</strong>.</p>
+              </div>
+              <div class="quick-tabs" role="tablist" aria-label="Install method">
+                <button type="button" class="quick-tab-btn active" data-quick-tab="docker">Docker</button>
+                <button type="button" class="quick-tab-btn" data-quick-tab="source">Source</button>
               </div>
             </div>
-            <div class="code-wrap">
-              <button type="button" id="copyQuickStartBtn" class="code-copy-btn" aria-label="Copy command" title="Copy command">
-                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
+
+            <div class="quick-pane active" data-quick-pane="docker">
+              <div class="code-wrap">
+                <div class="code-header">
+                  <span class="code-lang">bash</span>
+                  <button type="button" id="copyDockerCmdBtn" class="code-copy-btn" aria-label="Copy Docker command" title="Copy command">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+<pre id="quickDockerCmd" class="code-block">docker run -d \
+  --name mockalatte \
+  -p 9090:9090 \
+  -p 9000-9009:9000-9009 \
+  -v mockalatte_data:/app/data \
+  ghcr.io/singgihcperdana/mockalatte:latest</pre>
+              </div>
+              <p class="quick-note">
+                Ports <span class="inline-code">9000-9009</span> are mapped for your mock projects.
+              </p>
+            </div>
+
+            <div class="quick-pane" data-quick-pane="source">
+              <div class="code-wrap">
+                <div class="code-header">
+                  <span class="code-lang">bash</span>
+                  <button type="button" id="copyQuickStartBtn" class="code-copy-btn" aria-label="Copy source command" title="Copy command">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
 <pre id="quickStartCmd" class="code-block">git clone https://github.com/singgihcperdana/mockalatte.git
 cd mockalatte
 mvn spring-boot:run</pre>
+              </div>
+              <p class="quick-note">
+                Or download the prebuilt JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>.
+              </p>
             </div>
-            <p class="quick-note">
-              Or download the JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>, then open <span class="inline-code">http://localhost:9090</span>.
-            </p>
           </article>
 
           <article class="card">
             <h3>2. Default Setup</h3>
-            <p class="stack-intro">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs on disk:</p>
+            <p class="stack-intro">Default credentials, database profiles, and storage paths:</p>
             <ul class="spec-list">
               <li><span>Manager UI</span><code>http://localhost:9090</code></li>
               <li><span>Default Login</span><code>admin / admin123</code></li>
@@ -380,7 +416,7 @@ mvn spring-boot:run</pre>
     </div>
   </footer>
 
-  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/app.js?v=20261212"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06116691d9fe47ca9c6c52f37eb4e3cf"}'></script>
   <!-- End Cloudflare Web Analytics -->

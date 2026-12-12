@@ -17,22 +17,28 @@
     });
   }
 
-  // Interactive Workspace Preview tabs
-  const tabButtons = document.querySelectorAll('[data-preview-tab]');
-  const panes = document.querySelectorAll('[data-preview-pane]');
+  // Reusable tab switcher helper
+  function bindTabs(tabAttr, paneAttr) {
+    const tabButtons = document.querySelectorAll(`[${tabAttr}]`);
+    const panes = document.querySelectorAll(`[${paneAttr}]`);
+    if (!tabButtons.length || !panes.length) return;
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-preview-tab');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute(tabAttr);
 
-      tabButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-      panes.forEach((pane) => {
-        pane.classList.toggle('active', pane.getAttribute('data-preview-pane') === target);
+        panes.forEach((pane) => {
+          pane.classList.toggle('active', pane.getAttribute(paneAttr) === target);
+        });
       });
     });
-  });
+  }
+
+  bindTabs('data-preview-tab', 'data-preview-pane');
+  bindTabs('data-quick-tab', 'data-quick-pane');
 
   // Reusable clipboard copy helper
   function bindCopyButton(btnId, sourceId, defaultLabel) {
@@ -67,5 +73,6 @@
     });
   }
 
+  bindCopyButton('copyDockerCmdBtn', 'quickDockerCmd', 'Copy command');
   bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
 })();
