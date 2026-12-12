@@ -1,0 +1,341 @@
+/* ==================== ARCHITECTURE / DOCS ==================== */
+.docs-page .navbar {
+  background: #FAF8F6;
+  backdrop-filter: none;
+}
+
+.nav-links a.nav-active {
+  color: var(--brand-primary);
+  font-weight: 700;
+}
+
+.docs-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.docs-main {
+  padding: 14px 0 64px;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.docs-main.docs-dark {
+  --brand-primary: #E8A87C;
+  --brand-primary-hover: #F2BC95;
+  --brand-accent: #C68B59;
+  --accent-soft: #2A1F1A;
+
+  --bg-app: #140F0D;
+  --surface: #1E1612;
+  --surface-subtle: #261C17;
+  --border: #362922;
+  --border-strong: #4A382F;
+
+  --text-primary: #F5ECE4;
+  --text-secondary: #BFB0A4;
+  --text-muted: #8C7C70;
+}
+
+.docs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.docs-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.docs-theme-btn:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-accent);
+  background: var(--accent-soft);
+}
+
+.docs-theme-btn .icon-sun {
+  display: none;
+}
+
+.docs-main.docs-dark .docs-theme-btn .icon-moon {
+  display: none;
+}
+
+.docs-main.docs-dark .docs-theme-btn .icon-sun {
+  display: inline-block;
+}
+
+.docs-back {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.docs-back:hover {
+  text-decoration: underline;
+}
+
+.docs-raw {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.docs-raw:hover {
+  color: var(--brand-primary);
+  border-color: var(--brand-accent);
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 90px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.docs-sidebar-title {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-accent);
+  margin-bottom: 12px;
+  padding-left: 8px;
+}
+
+.docs-toc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-link {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  padding: 5px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-link:hover {
+  color: var(--brand-primary);
+  background: var(--accent-soft);
+}
+
+.toc-link.active {
+  color: var(--brand-primary);
+  background: var(--accent-soft);
+  border-left-color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.toc-link.toc-sub {
+  padding-left: 18px;
+  font-size: 0.81rem;
+}
+
+.docs-toc-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding-left: 8px;
+}
+
+.markdown-body {
+  min-width: 0;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+.markdown-body h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.markdown-body h2 {
+  margin: 32px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+}
+
+.markdown-body h3 {
+  margin: 22px 0 8px;
+  font-size: 1.08rem;
+}
+
+.markdown-body h2,
+.markdown-body h3 {
+  scroll-margin-top: 90px;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol {
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+.markdown-body li {
+  margin-bottom: 6px;
+}
+
+.markdown-body strong {
+  color: var(--text-primary);
+}
+
+.markdown-body a {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--accent-soft);
+  color: var(--brand-primary);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.markdown-body pre {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  background: #241914;
+  color: #F7EFE8;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.docs-main.docs-dark .markdown-body pre {
+  background: #120D0B;
+  border: 1px solid var(--border);
+}
+
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-body th {
+  color: var(--text-primary);
+  font-weight: 700;
+  background: var(--surface-subtle);
+}
+
+.markdown-body blockquote {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--brand-accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.markdown-body .mermaid {
+  margin: 0 0 20px;
+  padding: 16px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.docs-main.docs-dark .markdown-body .mermaid {
+  background: #17110E;
+}
+
+.docs-loading {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+@media (max-width: 920px) {
+  .docs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .markdown-body {
+    padding: 24px 20px;
+  }
+}

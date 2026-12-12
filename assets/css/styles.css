@@ -208,8 +208,13 @@ code,
   color: var(--text-secondary);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.nav-active {
   color: var(--brand-primary);
+}
+
+.nav-links a.nav-active {
+  font-weight: 700;
 }
 
 .nav-actions {
@@ -287,17 +292,10 @@ code,
 }
 
 .hero-sub {
-  margin: 0 auto 30px;
+  margin: 0 auto;
   font-size: 1.09375rem;
   color: var(--text-secondary);
   max-width: 560px;
-}
-
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
 }
 
 .method-pill {
@@ -936,7 +934,7 @@ code,
 /* ==================== FOOTER ==================== */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 32px 0;
+  padding: 18px 0;
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
