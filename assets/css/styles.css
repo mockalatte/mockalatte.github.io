@@ -202,14 +202,21 @@ code,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
-  font-size: 0.9375rem;
+  gap: 20px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .nav-links a {
   white-space: nowrap;
+}
+
+.nav-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  flex-shrink: 0;
 }
 
 .nav-links a:hover,
@@ -964,7 +971,7 @@ code,
 }
 
 /* ==================== RESPONSIVE ==================== */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-links,
   .nav-actions {
     display: none;

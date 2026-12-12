@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide - Mockalatte</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <meta name="description" content="Mockalatte User Guide: creating projects, configuring mock stubs, dynamic templates, API Playground, Global Request Logs, and role-based access.">
+  <meta name="author" content="Singgih Perdana">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261212k">
+  <link rel="stylesheet" href="./assets/css/docs.css?v=20261212d">
+</head>
+<body class="docs-page">
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="docs-container navbar-inner">
+      <a href="./index.html" class="brand-link" aria-label="Mockalatte Home">
+        <img
+          src="./assets/img/logo-horizontal.png"
+          alt="Mockalatte"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+        >
+        <span class="brand-fallback"><span class="mocka">mocka</span><span class="latte">latte</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="./index.html#why">Why Mockalatte</a>
+        <a href="./index.html#features">Features</a>
+        <a href="./index.html#preview">Preview</a>
+        <a href="./index.html#how-it-works">How It Works</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="./user-guide.html" class="nav-active">User Guide</a>
+        <a href="./architecture.html">Architecture</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="./index.html#quick-start" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <a href="./index.html#why">Why Mockalatte</a>
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#preview">Preview</a>
+      <a href="./index.html#how-it-works">How It Works</a>
+      <a href="./user-guide.html" class="nav-active">User Guide</a>
+      <a href="./architecture.html">Architecture</a>
+      <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <a href="./index.html#quick-start" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="docs-container">
+      <div class="docs-topbar">
+        <a href="./index.html" class="docs-back">&larr; Back to Home</a>
+        <div class="docs-topbar-actions">
+          <button type="button" id="themeToggleBtn" class="docs-theme-btn" aria-label="Toggle dark or light theme" title="Toggle theme">
+            <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span id="themeToggleLabel">Dark</span>
+          </button>
+          <a href="https://github.com/singgihcperdana/mockalatte/blob/dev/USER_GUIDE.md" target="_blank" rel="noopener noreferrer" class="docs-raw mono">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="docs-layout">
+        <aside class="docs-sidebar" aria-label="Table of Contents">
+          <div class="docs-sidebar-title">On This Page</div>
+          <nav id="docsToc" class="docs-toc">
+            <p class="docs-toc-empty">Loading contents...</p>
+          </nav>
+        </aside>
+
+        <article
+          id="markdownContent"
+          class="markdown-body"
+          data-raw-url="https://raw.githubusercontent.com/singgihcperdana/mockalatte/dev/USER_GUIDE.md"
+          data-github-url="https://github.com/singgihcperdana/mockalatte/blob/dev/USER_GUIDE.md"
+        >
+          <p class="docs-loading">Loading user guide...</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="docs-container footer-inner">
+      <span>&copy; 2026 Mockalatte &middot; Built by <a href="https://github.com/singgihcperdana" target="_blank" rel="noopener noreferrer" class="text-link">Singgih Perdana</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+  <script src="./assets/js/app.js?v=20261212d"></script>
+  <script type="module" src="./assets/js/docs.js?v=20261212b"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06116691d9fe47ca9c6c52f37eb4e3cf"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>
