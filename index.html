@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261212n">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -72,7 +72,8 @@
         <a href="#features">Features</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#quick-start">Quick Start</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="#docs">Docs</a>
       </nav>
 
       <div class="nav-actions">
@@ -105,7 +106,7 @@
       <a href="#features">Features</a>
       <a href="#preview">Preview</a>
       <a href="#how-it-works">How It Works</a>
-      <a href="#quick-start">Quick Start</a>
+      <a href="#docs">Docs</a>
       <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
@@ -128,9 +129,10 @@
           <p class="hero-sub">
             Run isolated mock ports, edit dynamic JSON responses, and debug requests in one self-hosted UI.
           </p>
-          <div class="hero-cta">
-            <a href="#quick-start" class="btn btn-primary">Quick Start</a>
-            <a href="#preview" class="btn btn-outline">See Workspace</a>
+          <div class="hero-highlights">
+            <span>&#10003; Multi-port isolation</span>
+            <span>&#10003; Dynamic JSON</span>
+            <span>&#10003; Built-in Playground &amp; Logs</span>
           </div>
         </div>
       </div>
@@ -141,8 +143,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Why Mockalatte</span>
-          <h2>Stop maintaining scattered JSON fixtures</h2>
-          <p>Replace hardcoded frontend stubs and hand-edited WireMock mapping files with one shared workspace.</p>
+          <h2>Keep all your mocks in one place</h2>
+          <p>Replace hardcoded API stubs and hand-edited WireMock mapping files with one shared workspace.</p>
         </div>
 
         <div class="compare-grid">
@@ -150,7 +152,7 @@
             <div class="compare-label">Without Mockalatte</div>
             <h3>Waiting on APIs or wrestling config files</h3>
             <ul class="compare-list">
-              <li>Frontend and QA stall whenever an upstream service or partner sandbox is unfinished.</li>
+              <li>Frontend, backend, and QA stall whenever an upstream service or partner sandbox is unfinished.</li>
               <li>Raw WireMock mapping files pile up in folders and require manual restarts on port conflicts.</li>
               <li>Reproducing <span class="inline-code">404</span>, <span class="inline-code">500</span>, or slow network timeouts means temporarily hacking app code.</li>
             </ul>
@@ -213,7 +215,7 @@
           <article class="bento-card">
             <span class="bento-tag">Templating</span>
             <h3>Dynamic Responses</h3>
-            <p>Insert <span class="inline-code">{{randomValue}}</span>, <span class="inline-code">{{randomInt}}</span>, or <span class="inline-code">{{now}}</span> Handlebars helpers so mocks behave like live APIs.</p>
+            <p>Insert predefined dynamic variables like <span class="inline-code">{{randomValue}}</span>, <span class="inline-code">{{randomInt}}</span>, or <span class="inline-code">{{now}}</span> so mocks behave like live APIs.</p>
           </article>
 
           <article class="bento-card bento-wide">
@@ -273,7 +275,7 @@
 
           <!-- PANE 1: MOCK EDITOR -->
           <div class="preview-pane active" data-preview-pane="editor">
-            <p class="preview-caption">Manage multi-port projects from the left tree, configure request matchers, and insert dynamic Handlebars helpers in the response editor.</p>
+            <p class="preview-caption">Manage multi-port projects from the left tree, configure request matchers, and insert predefined dynamic variables in the response editor.</p>
             <div class="preview-shot-wrap">
               <img
                 src="./assets/img/screenshot-editor.png"
@@ -350,51 +352,115 @@
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
           <h2>Run in under a minute</h2>
-          <p>Self-hosted, 100% offline-ready, and backed by WireMock 3.10.0. Starts with embedded H2 out of the box, or connects to PostgreSQL, MySQL, or SQL Server.</p>
+          <p>Self-hosted, 100% offline-ready, and backed by WireMock 3.10.0. Starts with embedded H2, or connects to PostgreSQL or MySQL.</p>
         </div>
 
         <div class="grid-2">
           <article class="card">
             <div class="quick-head">
               <div>
-                <h3>1. Run from Source or Release</h3>
-                <p class="quick-sub">Requires <strong>Java 21+</strong> (and Maven if building from source).</p>
+                <h3>1. Start Mockalatte</h3>
+                <p class="quick-sub">Run with <strong>Docker</strong> or <strong>Java 21+</strong>.</p>
               </div>
-              <button type="button" id="copyQuickStartBtn" class="btn btn-soft btn-sm">Copy</button>
+              <div class="quick-tabs" role="tablist" aria-label="Install method">
+                <button type="button" class="quick-tab-btn active" data-quick-tab="docker">Docker</button>
+                <button type="button" class="quick-tab-btn" data-quick-tab="source">Source</button>
+              </div>
             </div>
+
+            <div class="quick-pane active" data-quick-pane="docker">
+              <div class="code-wrap">
+                <div class="code-header">
+                  <span class="code-lang">bash</span>
+                  <button type="button" id="copyDockerCmdBtn" class="code-copy-btn" aria-label="Copy Docker command" title="Copy command">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+<pre id="quickDockerCmd" class="code-block">docker run -d \
+  --name mockalatte \
+  -p 9090:9090 \
+  -p 9000-9009:9000-9009 \
+  -v mockalatte_data:/app/data \
+  ghcr.io/singgihcperdana/mockalatte:latest</pre>
+              </div>
+              <p class="quick-note">
+                Ports <span class="inline-code">9000-9009</span> are mapped for your mock projects.
+              </p>
+            </div>
+
+            <div class="quick-pane" data-quick-pane="source">
+              <div class="code-wrap">
+                <div class="code-header">
+                  <span class="code-lang">bash</span>
+                  <button type="button" id="copyQuickStartBtn" class="code-copy-btn" aria-label="Copy source command" title="Copy command">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
 <pre id="quickStartCmd" class="code-block">git clone https://github.com/singgihcperdana/mockalatte.git
 cd mockalatte
 mvn spring-boot:run</pre>
-            <p class="quick-note">
-              Or download the JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>, then open <span class="inline-code">http://localhost:9090</span>.
-            </p>
+              </div>
+              <p class="quick-note">
+                Or download the prebuilt JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>.
+              </p>
+            </div>
           </article>
 
           <article class="card">
-            <h3>2. Default Setup &amp; Stack</h3>
-            <p class="stack-intro">Out of the box, Mockalatte seeds a default admin account and persists data &amp; logs on disk:</p>
+            <h3>2. Default Setup</h3>
+            <p class="stack-intro">Default credentials, database profiles, and storage paths:</p>
             <ul class="spec-list">
               <li><span>Manager UI</span><code>http://localhost:9090</code></li>
               <li><span>Default Login</span><code>admin / admin123</code></li>
-              <li><span>Database Profiles</span><code>h2 (default) · postgres · mysql · sqlserver</code></li>
+              <li><span>Database Profiles</span><code>h2 (default) · postgres · mysql</code></li>
               <li><span>Data &amp; Logs</span><code>./data/db/mockalatte · ./data/logs</code></li>
-              <li><span>REST API</span><code>/api/projects · /api/logs · /api/users</code></li>
             </ul>
-            <div class="tech-pills" aria-label="Technology Stack">
-              <span class="tech-pill">Java 21</span>
-              <span class="tech-pill">Spring Boot 3.4</span>
-              <span class="tech-pill">WireMock 3.10.0</span>
-              <span class="tech-pill">Spring Security</span>
-              <span class="tech-pill">Multi-DB</span>
-              <span class="tech-pill">100% Offline UI</span>
-            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTATION -->
+    <section id="docs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Documentation</span>
+          <h2>Explore the guides</h2>
+          <p>Read how to use Mockalatte day-to-day or dive into how the multi-port engine works under the hood.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card doc-entry-card">
+            <span class="bento-tag">Guide</span>
+            <h3>User Guide</h3>
+            <p>Step-by-step walkthrough for managing projects, request matchers, predefined dynamic variables, Playground, and RBAC roles.</p>
+            <a href="./user-guide.html" class="btn btn-primary btn-sm">Read User Guide</a>
+          </article>
+
+          <article class="card doc-entry-card">
+            <span class="bento-tag">Internals</span>
+            <h3>Architecture</h3>
+            <p>Control plane vs. data plane design, WireMockManager lifecycle, hybrid JSONL request logging, and database profiles.</p>
+            <a href="./architecture.html" class="btn btn-outline btn-sm">Read Architecture</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- BOTTOM CTA -->
-    <section class="section">
+    <section class="section section-alt">
       <div class="container">
         <div class="cta-box">
           <h2>Start mocking without the boilerplate.</h2>
@@ -420,6 +486,9 @@ mvn spring-boot:run</pre>
     </div>
   </footer>
 
-  <script src="./assets/js/app.js"></script>
+  <script src="./assets/js/app.js?v=20261212"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06116691d9fe47ca9c6c52f37eb4e3cf"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

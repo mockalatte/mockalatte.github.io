@@ -17,22 +17,28 @@
     });
   }
 
-  // Interactive Workspace Preview tabs
-  const tabButtons = document.querySelectorAll('[data-preview-tab]');
-  const panes = document.querySelectorAll('[data-preview-pane]');
+  // Reusable tab switcher helper
+  function bindTabs(tabAttr, paneAttr) {
+    const tabButtons = document.querySelectorAll(`[${tabAttr}]`);
+    const panes = document.querySelectorAll(`[${paneAttr}]`);
+    if (!tabButtons.length || !panes.length) return;
 
-  tabButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-preview-tab');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute(tabAttr);
 
-      tabButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
 
-      panes.forEach((pane) => {
-        pane.classList.toggle('active', pane.getAttribute('data-preview-pane') === target);
+        panes.forEach((pane) => {
+          pane.classList.toggle('active', pane.getAttribute(paneAttr) === target);
+        });
       });
     });
-  });
+  }
+
+  bindTabs('data-preview-tab', 'data-preview-pane');
+  bindTabs('data-quick-tab', 'data-quick-pane');
 
   // Reusable clipboard copy helper
   function bindCopyButton(btnId, sourceId, defaultLabel) {
@@ -40,18 +46,33 @@
     const source = document.getElementById(sourceId);
     if (!btn || !source) return;
 
+    const isIconBtn = Boolean(btn.querySelector('.icon-copy'));
+
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(source.textContent.trim());
-        btn.textContent = 'Copied!';
+        if (isIconBtn) {
+          btn.classList.add('is-copied');
+          btn.setAttribute('title', 'Copied!');
+        } else {
+          btn.textContent = 'Copied!';
+        }
       } catch {
-        btn.textContent = 'Copy failed';
+        if (!isIconBtn) {
+          btn.textContent = 'Copy failed';
+        }
       }
       setTimeout(() => {
-        btn.textContent = defaultLabel;
+        if (isIconBtn) {
+          btn.classList.remove('is-copied');
+          btn.setAttribute('title', defaultLabel);
+        } else {
+          btn.textContent = defaultLabel;
+        }
       }, 1600);
     });
   }
 
-  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy');
+  bindCopyButton('copyDockerCmdBtn', 'quickDockerCmd', 'Copy command');
+  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
 })();
