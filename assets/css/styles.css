@@ -516,7 +516,7 @@ code,
 /* ==================== BENTO FEATURES ==================== */
 .bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
@@ -527,15 +527,6 @@ code,
   border-radius: var(--radius-md);
   padding: 24px;
   box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 16px;
-}
-
-.bento-wide {
-  grid-column: span 2;
-  justify-content: space-between;
 }
 
 .bento-full {
@@ -563,70 +554,6 @@ code,
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.9375rem;
-}
-
-.mini-port-list,
-.mini-log-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mini-port-row,
-.mini-log-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
-  background: var(--bg-app);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: 0.84rem;
-}
-
-.mini-port-name {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.mini-port-num {
-  color: var(--text-secondary);
-  margin-left: auto;
-}
-
-.mini-port-state,
-.mini-log-badge {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.state-on,
-.mini-log-badge {
-  background: var(--sem-green-bg);
-  color: var(--sem-green-text);
-}
-
-.state-off {
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-}
-
-.badge-warn {
-  background: var(--sem-amber-bg);
-  color: var(--sem-amber-text);
-}
-
-.mini-log-row code {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  margin-right: auto;
 }
 
 .bento-split {
@@ -996,15 +923,6 @@ code,
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
-  .bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .bento-wide,
-  .bento-full {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 680px) {
@@ -1022,7 +940,6 @@ code,
     grid-template-columns: 1fr;
   }
 
-  .bento-wide,
   .bento-full {
     grid-column: span 1;
   }

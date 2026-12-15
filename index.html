@@ -178,29 +178,10 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-wide">
-            <div class="bento-copy">
-              <span class="bento-tag">Isolation</span>
-              <h3>Multi-Project &amp; Dedicated Ports</h3>
-              <p>Group mocks into isolated projects, each running on its own port with instant start/stop control and zero server restarts.</p>
-            </div>
-            <div class="mini-port-list" aria-label="Example running mock projects">
-              <div class="mini-port-row">
-                <span class="mini-port-name">catalog-service</span>
-                <span class="mono mini-port-num">:9001</span>
-                <span class="mini-port-state state-on">RUNNING</span>
-              </div>
-              <div class="mini-port-row">
-                <span class="mini-port-name">checkout-gateway</span>
-                <span class="mono mini-port-num">:9002</span>
-                <span class="mini-port-state state-on">RUNNING</span>
-              </div>
-              <div class="mini-port-row">
-                <span class="mini-port-name">partner-webhook</span>
-                <span class="mono mini-port-num">:9003</span>
-                <span class="mini-port-state state-off">STOPPED</span>
-              </div>
-            </div>
+          <article class="bento-card">
+            <span class="bento-tag">Isolation</span>
+            <h3>Multi-Project &amp; Dedicated Ports</h3>
+            <p>Group mocks into isolated projects, each running on its own port with instant start/stop control and zero server restarts.</p>
           </article>
 
           <article class="bento-card">
@@ -215,24 +196,10 @@
             <p>Insert predefined dynamic variables like <span class="inline-code">{{randomValue}}</span>, <span class="inline-code">{{randomInt}}</span>, or <span class="inline-code">{{now}}</span> so mocks behave like live APIs.</p>
           </article>
 
-          <article class="bento-card bento-wide">
-            <div class="bento-copy">
-              <span class="bento-tag">Debugging</span>
-              <h3>Built-in Playground, cURL &amp; Global Logs</h3>
-              <p>Fire test requests straight from the editor, copy ready-to-run <span class="inline-code">cURL</span> commands, and filter matched or unmatched traffic across all projects with 5s auto-refresh and daily JSONL logs.</p>
-            </div>
-            <div class="mini-log-strip" aria-label="Example request log entries">
-              <div class="mini-log-row">
-                <span class="method-pill method-get">GET</span>
-                <code class="mono">/api/v1/products/42</code>
-                <span class="mini-log-badge">MATCHED · 200</span>
-              </div>
-              <div class="mini-log-row">
-                <span class="method-pill method-post">POST</span>
-                <code class="mono">/api/v1/orders</code>
-                <span class="mini-log-badge badge-warn">UNMATCHED · 404</span>
-              </div>
-            </div>
+          <article class="bento-card">
+            <span class="bento-tag">Debugging</span>
+            <h3>Built-in Playground, cURL &amp; Global Logs</h3>
+            <p>Fire test requests straight from the editor, copy ready-to-run <span class="inline-code">cURL</span> commands, and filter matched or unmatched traffic across all projects with 5s auto-refresh and daily JSONL logs.</p>
           </article>
 
           <article class="bento-card bento-full">
@@ -517,7 +484,7 @@ mvn spring-boot:run</pre>
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Mockalatte &middot; Built by <a href="https://github.com/singgihcperdana" target="_blank" rel="noopener noreferrer" class="text-link">Singgih Perdana</a></span>
+      <span>Mockalatte &middot; Built by <a href="https://github.com/singgihcperdana" target="_blank" rel="noopener noreferrer" class="text-link">Singgih Perdana</a></span>
     </div>
   </footer>
 
