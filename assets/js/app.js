@@ -74,5 +74,6 @@
   }
 
   bindCopyButton('copyDockerCmdBtn', 'quickDockerCmd', 'Copy command');
+  bindCopyButton('copyJarCmdBtn', 'quickJarCmd', 'Copy command');
   bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
 })();

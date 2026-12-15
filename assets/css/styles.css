@@ -44,6 +44,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -281,21 +282,6 @@ code,
   text-align: center;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid rgba(198, 139, 89, 0.45);
-  color: var(--brand-primary);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
 .hero h1 {
   margin: 0 0 18px;
   font-size: clamp(2.25rem, 4.4vw, 3.4rem);
@@ -427,7 +413,7 @@ code,
 
 /* ==================== SECTIONS ==================== */
 .section {
-  padding: 76px 0;
+  padding: 56px 0;
 }
 
 .section-alt {
@@ -439,7 +425,7 @@ code,
 .section-head {
   text-align: center;
   max-width: 640px;
-  margin: 0 auto 48px;
+  margin: 0 auto 38px;
 }
 
 .section-eyebrow {
@@ -492,24 +478,19 @@ code,
 .compare-label {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
 }
 
 .compare-before .compare-label {
-  background: var(--surface);
   color: var(--text-secondary);
-  border: 1px solid var(--border);
 }
 
 .compare-after .compare-label {
-  background: var(--brand-primary);
-  color: #FFFFFF;
+  color: var(--brand-primary);
 }
 
 .compare-panel h3 {
@@ -819,26 +800,24 @@ code,
   gap: 24px;
 }
 
-.quick-head {
+.quick-sub-row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.quick-head h3 {
-  margin: 0 0 4px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .quick-sub {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--text-secondary);
 }
 
 .quick-tabs {
   display: inline-flex;
+  margin-left: auto;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -876,6 +855,12 @@ code,
 
 .quick-pane.active {
   display: block;
+}
+
+.text-link-ext {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
 .quick-note {

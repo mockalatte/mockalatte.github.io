@@ -122,12 +122,9 @@
     <section class="hero">
       <div class="container">
         <div class="hero-center">
-          <div class="hero-badge">
-            <span>Self-Hosted WireMock UI</span>
-          </div>
           <h1>Brew your mocks.<br><span class="accent">Ship without waiting.</span></h1>
           <p class="hero-sub">
-            Run isolated mock ports, edit dynamic JSON responses, and debug requests in one self-hosted UI.
+            Run isolated mock ports, edit dynamic JSON responses, and debug requests in one clean UI.
           </p>
           <div class="hero-highlights">
             <span>&#10003; Multi-port isolation</span>
@@ -357,13 +354,12 @@
 
         <div class="grid-2">
           <article class="card">
-            <div class="quick-head">
-              <div>
-                <h3>1. Start Mockalatte</h3>
-                <p class="quick-sub">Run with <strong>Docker</strong> or <strong>Java 21+</strong>.</p>
-              </div>
+            <h3>1. Start Mockalatte</h3>
+            <div class="quick-sub-row">
+              <p class="quick-sub">Run with <strong>Docker</strong> or <strong>Java 21+</strong>.</p>
               <div class="quick-tabs" role="tablist" aria-label="Install method">
                 <button type="button" class="quick-tab-btn active" data-quick-tab="docker">Docker</button>
+                <button type="button" class="quick-tab-btn" data-quick-tab="jar">JAR</button>
                 <button type="button" class="quick-tab-btn" data-quick-tab="source">Source</button>
               </div>
             </div>
@@ -394,6 +390,27 @@
               </p>
             </div>
 
+            <div class="quick-pane" data-quick-pane="jar">
+              <div class="code-wrap">
+                <div class="code-header">
+                  <span class="code-lang">bash</span>
+                  <button type="button" id="copyJarCmdBtn" class="code-copy-btn" aria-label="Copy JAR command" title="Copy command">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </button>
+                </div>
+<pre id="quickJarCmd" class="code-block">java -jar mockalatte.jar</pre>
+              </div>
+              <p class="quick-note">
+                Requires <strong>Java 21+</strong>. <a href="https://github.com/singgihcperdana/mockalatte/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link text-link-ext">Get latest JAR<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>.
+              </p>
+            </div>
+
             <div class="quick-pane" data-quick-pane="source">
               <div class="code-wrap">
                 <div class="code-header">
@@ -413,7 +430,7 @@ cd mockalatte
 mvn spring-boot:run</pre>
               </div>
               <p class="quick-note">
-                Or download the prebuilt JAR from <a href="https://github.com/singgihcperdana/mockalatte/releases" target="_blank" rel="noopener noreferrer" class="text-link">GitHub Releases</a>.
+                Requires <strong>Java 21+</strong> and <strong>Maven</strong>.
               </p>
             </div>
           </article>
@@ -446,14 +463,28 @@ mvn spring-boot:run</pre>
             <span class="bento-tag">Guide</span>
             <h3>User Guide</h3>
             <p>Step-by-step walkthrough for managing projects, request matchers, predefined dynamic variables, Playground, and RBAC roles.</p>
-            <a href="./user-guide.html" class="btn btn-primary btn-sm">Read User Guide</a>
+            <a href="./user-guide.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              <span>Read User Guide</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
           </article>
 
           <article class="card doc-entry-card">
-            <span class="bento-tag">Internals</span>
+            <span class="bento-tag">Under the Hood</span>
             <h3>Architecture</h3>
             <p>Control plane vs. data plane design, WireMockManager lifecycle, hybrid JSONL request logging, and database profiles.</p>
-            <a href="./architecture.html" class="btn btn-outline btn-sm">Read Architecture</a>
+            <a href="./architecture.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <span>Read Architecture</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
           </article>
         </div>
       </div>
@@ -464,15 +495,19 @@ mvn spring-boot:run</pre>
       <div class="container">
         <div class="cta-box">
           <h2>Start mocking without the boilerplate.</h2>
-          <p>Clone the repository, start Spring Boot, and serve your first mock port in under a minute.</p>
+          <p>Download the latest release or run via Docker, and serve your first mock port in under a minute.</p>
           <div class="cta-actions">
-            <a href="https://github.com/singgihcperdana/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="https://github.com/singgihcperdana/mockalatte/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
               </svg>
-              <span>View on GitHub</span>
+              <span>Get Mockalatte</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
             </a>
-            <a href="#quick-start" class="btn btn-outline">Quick Start Guide</a>
           </div>
         </div>
       </div>
