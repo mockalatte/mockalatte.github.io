@@ -214,18 +214,6 @@ code,
   white-space: nowrap;
 }
 
-.nav-sep {
-  width: 1px;
-  height: 16px;
-  background: var(--border-strong);
-  flex-shrink: 0;
-}
-
-.nav-sep ~ a {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
 .nav-links a:hover,
 .nav-links a.nav-active {
   color: var(--brand-primary);
