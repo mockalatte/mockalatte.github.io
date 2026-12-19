@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261212n">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261219c">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -134,14 +134,19 @@
     <section class="hero">
       <div class="container">
         <div class="hero-center">
-          <h1>Brew your mocks.<br><span class="accent">Ship without waiting.</span></h1>
+          <img
+            src="./assets/img/logo-hero.png"
+            alt="Mockalatte - Brew your mocks. Ship without waiting."
+            class="hero-logo-stacked"
+          >
+          <h1 class="sr-only">Mockalatte - Self-Hosted Visual UI for WireMock</h1>
           <p class="hero-sub">
-            Run isolated mock ports, edit dynamic JSON responses, and debug requests in one clean UI.
+            Lightweight visual UI for <span class="hero-accent-word">WireMock</span>.
           </p>
           <div class="hero-highlights">
-            <span>&#10003; Multi-port isolation</span>
-            <span>&#10003; Dynamic JSON</span>
-            <span>&#10003; Built-in Playground &amp; Logs</span>
+            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Multi-port isolation</span>
+            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Dynamic JSON</span>
+            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Built-in Playground &amp; Logs</span>
           </div>
         </div>
       </div>
@@ -328,7 +333,7 @@
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
           <h2>Run in under a minute</h2>
-          <p>Self-hosted, 100% offline-ready, and backed by WireMock 3.10.0. Starts with embedded H2, or connects to PostgreSQL or MySQL.</p>
+          <p>Run locally or on your server. Starts with embedded H2, or connects to PostgreSQL or MySQL.</p>
         </div>
 
         <div class="grid-2">
@@ -383,10 +388,14 @@
                     </svg>
                   </button>
                 </div>
-<pre id="quickJarCmd" class="code-block">java -jar mockalatte.jar</pre>
+<pre id="quickJarCmd" class="code-block"># Windows / Linux launcher
+start.bat   # or ./start.sh
+
+# Or run the JAR directly
+java -jar mockalatte-*.jar</pre>
               </div>
               <p class="quick-note">
-                Requires <strong>Java 21+</strong>. <a href="https://github.com/singgihcperdana/mockalatte/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link text-link-ext">Get latest JAR<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>.
+                Requires <strong>Java 21+</strong>. <a href="https://github.com/singgihcperdana/mockalatte/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link text-link-ext">Get latest release<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>.
               </p>
             </div>
 

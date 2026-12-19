@@ -83,6 +83,18 @@ code,
   text-underline-offset: 2px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .container {
   width: 100%;
   max-width: 1120px;
@@ -260,7 +272,7 @@ code,
 
 /* ==================== HERO ==================== */
 .hero {
-  padding: 44px 0 64px;
+  padding: 28px 0 56px;
   background-color: var(--bg-app);
 }
 
@@ -268,6 +280,15 @@ code,
   max-width: 720px;
   margin: 0 auto;
   text-align: center;
+}
+
+.hero-logo-stacked {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 12px 26px rgba(73, 23, 1, 0.12));
 }
 
 .hero h1 {
@@ -284,20 +305,46 @@ code,
 
 .hero-sub {
   margin: 0 auto;
-  font-size: 1.09375rem;
+  font-size: 1.15rem;
+  font-weight: 500;
   color: var(--text-secondary);
   max-width: 560px;
 }
 
+.hero-accent-word {
+  color: var(--brand-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(198, 139, 89, 0.55);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
 .hero-highlights {
-  margin-top: 26px;
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px 24px;
-  font-size: 0.9rem;
+  gap: 10px 12px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.hero-pill-check {
+  color: var(--sem-green-text);
+  font-weight: 700;
 }
 
 .method-pill {
