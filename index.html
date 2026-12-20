@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261220d">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261220h">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -139,30 +139,65 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Overview</span>
-          <h2>Keep all your mocks in one place</h2>
-          <p>Replace hardcoded API stubs and hand-edited WireMock mapping files with one shared workspace.</p>
+          <h2>One workspace for all your API mocking</h2>
         </div>
 
-        <div class="compare-grid">
-          <article class="compare-panel compare-before">
-            <div class="compare-label">Without Mockalatte</div>
-            <h3>Waiting on APIs or wrestling config files</h3>
+        <div class="overview-grid">
+          <article class="overview-panel">
+            <h3>Ship faster without external dependencies</h3>
             <ul class="compare-list">
-              <li>Frontend, backend, and QA stall whenever an upstream service or partner sandbox is unfinished.</li>
-              <li>Raw WireMock mapping files pile up in folders and require manual restarts on port conflicts.</li>
-              <li>Reproducing <span class="inline-code">404</span>, <span class="inline-code">500</span>, or slow network timeouts means temporarily hacking app code.</li>
+              <li>Build against agreed JSON contracts while upstream services are still in progress.</li>
+              <li>Mock third-party APIs that don't provide a sandbox or dev environment.</li>
+              <li>Simulate error responses, timeouts, and fixed delays without touching application code.</li>
             </ul>
           </article>
 
-          <article class="compare-panel compare-after">
-            <div class="compare-label">With Mockalatte</div>
-            <h3>One UI for projects, ports, and edge cases</h3>
-            <ul class="compare-list">
-              <li>Agree on the JSON contract, spin up a dedicated mock port in seconds, and keep shipping.</li>
-              <li>Manage multiple services, request matchers, and dynamic payloads in one place with zero restarts.</li>
-              <li>Simulate <span class="inline-code">404</span>, <span class="inline-code">500</span>, auth failures, or a 2-second latency delay in one click.</li>
-            </ul>
-          </article>
+          <div class="overview-visual" aria-label="Mockalatte workspace capabilities illustration">
+            <svg viewBox="0 0 480 270" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+              <!-- Window Frame -->
+              <rect x="20" y="18" width="440" height="234" rx="12" fill="#FFFFFF" stroke="#D5C9BE" stroke-width="1.5"/>
+              <rect x="20" y="18" width="440" height="32" rx="12" fill="#491701"/>
+              <rect x="20" y="38" width="440" height="12" fill="#491701"/>
+              <circle cx="38" cy="34" r="4" fill="#C68B59"/>
+              <circle cx="52" cy="34" r="4" fill="#E8A87C" fill-opacity="0.65"/>
+              <circle cx="66" cy="34" r="4" fill="#FAF8F6" fill-opacity="0.4"/>
+              <text x="84" y="38" fill="#FAF8F6" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Mockalatte Workspace</text>
+              <text x="444" y="38" text-anchor="end" fill="#E8A87C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">:9090</text>
+
+              <!-- Row 1: Auth Service -->
+              <rect x="36" y="64" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
+              <rect x="48" y="75" width="38" height="22" rx="5" fill="#E6F4EE"/>
+              <text x="67" y="90" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GET</text>
+              <text x="96" y="83" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Auth Service</text>
+              <text x="96" y="99" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9001 · /api/auth/me</text>
+              <rect x="378" y="75" width="54" height="22" rx="5" fill="#E6F4EE"/>
+              <text x="405" y="90" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">200 OK</text>
+
+              <!-- Row 2: Partner Sandbox -->
+              <rect x="36" y="116" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
+              <rect x="48" y="127" width="38" height="22" rx="5" fill="#E6F4EE"/>
+              <text x="67" y="142" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GET</text>
+              <text x="96" y="135" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Partner Sandbox</text>
+              <text x="96" y="151" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9002 · /v1/rates</text>
+              <rect x="372" y="127" width="60" height="22" rx="5" fill="#FEF3C7"/>
+              <text x="402" y="142" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2s delay</text>
+
+              <!-- Row 3: Payment Gateway -->
+              <rect x="36" y="168" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
+              <rect x="48" y="179" width="38" height="22" rx="5" fill="#EFF6FF"/>
+              <text x="67" y="194" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">POST</text>
+              <text x="96" y="187" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Payment Gateway</text>
+              <text x="96" y="203" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9003 · /v1/charge</text>
+              <rect x="376" y="179" width="56" height="22" rx="5" fill="#FEE2E2"/>
+              <text x="404" y="194" text-anchor="middle" fill="#B91C1C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">500 Err</text>
+
+              <!-- Bottom Bar: Playground & Logs -->
+              <line x1="36" y1="223" x2="444" y2="223" stroke="#E6DFD8"/>
+              <text x="38" y="240" fill="#491701" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">API Playground</text>
+              <text x="122" y="240" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">· Copy cURL</text>
+              <text x="442" y="240" text-anchor="end" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Logs: MATCHED</text>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -172,8 +207,7 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">What's Inside</span>
-          <h2>Built for daily API mocking</h2>
-          <p>Everything needed for API development, integration testing, and shared team mock servers.</p>
+          <h2>Everything you need to run mocks</h2>
         </div>
 
         <div class="bento-grid">
@@ -281,7 +315,6 @@
         <div class="section-head">
           <span class="section-eyebrow">Workflow</span>
           <h2>From zero to a live mock port</h2>
-          <p>Pick a port, define your matcher and response, and point your app or test suite to the URL.</p>
         </div>
 
         <div class="steps-grid">
