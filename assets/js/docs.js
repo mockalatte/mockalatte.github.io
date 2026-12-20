@@ -88,7 +88,7 @@ function buildToc() {
       const visible = entries.find((e) => e.isIntersecting);
       if (visible) setActive(visible.target.id);
     },
-    { rootMargin: '-90px 0px -65% 0px', threshold: 0 }
+    { rootMargin: '-24px 0px -65% 0px', threshold: 0 }
   );
   links.forEach(({ heading }) => observer.observe(heading));
 }
