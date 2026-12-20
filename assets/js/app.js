@@ -76,4 +76,19 @@
   bindCopyButton('copyDockerCmdBtn', 'quickDockerCmd', 'Copy command');
   bindCopyButton('copyJarCmdBtn', 'quickJarCmd', 'Copy command');
   bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
+
+  // Scroll to top shortcut
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  if (scrollTopBtn) {
+    const toggleScrollTop = () => {
+      scrollTopBtn.classList.toggle('is-visible', window.scrollY > 360);
+    };
+
+    window.addEventListener('scroll', toggleScrollTop, { passive: true });
+    toggleScrollTop();
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();

@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261220b">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261220d">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -196,23 +196,21 @@
           </article>
 
           <article class="bento-card">
-            <span class="bento-tag">Debugging</span>
-            <h3>Built-in Playground, cURL &amp; Global Logs</h3>
-            <p>Fire test requests straight from the editor, copy ready-to-run <span class="inline-code">cURL</span> commands, and filter matched or unmatched traffic across all projects with 5s auto-refresh and daily JSONL logs.</p>
+            <span class="bento-tag">Playground</span>
+            <h3>Built-in Playground &amp; cURL</h3>
+            <p>Fire test requests straight from the editor, inspect matched mock rules, and copy ready-to-run <span class="inline-code">cURL</span> commands.</p>
           </article>
 
-          <article class="bento-card bento-full">
-            <div class="bento-split">
-              <div>
-                <span class="bento-tag">Collaboration</span>
-                <h3>Team &amp; Role Access</h3>
-                <p>Assign <span class="inline-code">ADMIN</span> and <span class="inline-code">DEVELOPER</span> roles with per-project access control when self-hosting for a team.</p>
-              </div>
-              <div class="role-chips" aria-label="Access control roles">
-                <span class="tech-pill">ADMIN · Full workspace</span>
-                <span class="tech-pill">DEVELOPER · Assigned projects</span>
-              </div>
-            </div>
+          <article class="bento-card">
+            <span class="bento-tag">Monitoring</span>
+            <h3>Global Request Logs</h3>
+            <p>Monitor incoming requests across all projects in real time, filter matched or unmatched traffic, and inspect full headers and payloads.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-tag">Collaboration</span>
+            <h3>Team &amp; Role Access</h3>
+            <p>Assign <span class="inline-code">ADMIN</span> and <span class="inline-code">DEVELOPER</span> roles with per-project access control when self-hosting for a team.</p>
           </article>
         </div>
       </div>
@@ -224,7 +222,6 @@
         <div class="section-head">
           <span class="section-eyebrow">Preview</span>
           <h2>Inside the workspace</h2>
-          <p>Switch tabs below to inspect the Mock Editor, slide-over API Playground, and Global Request Logs.</p>
         </div>
 
         <div class="preview-shell">
@@ -315,7 +312,6 @@
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
           <h2>Run in under a minute</h2>
-          <p>Run locally or on your server. Starts with embedded H2, or connects to PostgreSQL or MySQL.</p>
         </div>
 
         <div class="grid-2">
@@ -352,7 +348,7 @@
   ghcr.io/singgihcperdana/mockalatte:latest</pre>
               </div>
               <p class="quick-note">
-                Ports <span class="inline-code">9000-9009</span> are mapped for your mock projects.
+                Example maps <span class="inline-code">9000-9009</span> for mock ports; adjust <span class="inline-code">-p</span> as needed.
               </p>
             </div>
 
@@ -410,7 +406,7 @@ mvn spring-boot:run</pre>
             <p class="stack-intro">Default credentials, database profiles, and storage paths:</p>
             <ul class="spec-list">
               <li><span>Manager UI</span><code>http://localhost:9090</code></li>
-              <li><span>Default Login</span><code>admin / admin123</code></li>
+              <li><span>Default Login</span><code>admin / admin</code></li>
               <li><span>Database Profiles</span><code>h2 (default) · postgres · mysql</code></li>
               <li><span>Data &amp; Logs</span><code>./data/db/mockalatte · ./data/logs</code></li>
             </ul>
@@ -425,12 +421,10 @@ mvn spring-boot:run</pre>
         <div class="section-head">
           <span class="section-eyebrow">Documentation</span>
           <h2>Explore the guides</h2>
-          <p>Read how to use Mockalatte day-to-day or dive into how the multi-port engine works under the hood.</p>
         </div>
 
         <div class="grid-2">
           <article class="card doc-entry-card">
-            <span class="bento-tag">Guide</span>
             <h3>User Guide</h3>
             <p>Step-by-step walkthrough for managing projects, request matchers, predefined dynamic variables, Playground, and RBAC roles.</p>
             <a href="./user-guide.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
@@ -444,7 +438,6 @@ mvn spring-boot:run</pre>
           </article>
 
           <article class="card doc-entry-card">
-            <span class="bento-tag">Under the Hood</span>
             <h3>Architecture</h3>
             <p>Control plane vs. data plane design, WireMockManager lifecycle, hybrid JSONL request logging, and database profiles.</p>
             <a href="./architecture.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
@@ -491,7 +484,13 @@ mvn spring-boot:run</pre>
     </div>
   </footer>
 
-  <script src="./assets/js/app.js?v=20261212"></script>
+  <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./assets/js/app.js?v=20261220a"></script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "06116691d9fe47ca9c6c52f37eb4e3cf"}'></script>
   <!-- End Cloudflare Web Analytics -->

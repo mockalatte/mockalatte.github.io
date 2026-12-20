@@ -1,14 +1,4 @@
 /* ==================== ARCHITECTURE / DOCS ==================== */
-.docs-page .navbar {
-  background: #FAF8F6;
-  backdrop-filter: none;
-}
-
-.nav-links a.nav-active {
-  color: var(--brand-primary);
-  font-weight: 700;
-}
-
 .docs-container {
   width: 100%;
   max-width: 1380px;
@@ -17,7 +7,8 @@
 }
 
 .docs-main {
-  padding: 14px 0 64px;
+  min-height: 100vh;
+  padding: 20px 0 64px;
   background-color: var(--bg-app);
   color: var(--text-primary);
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -47,41 +38,6 @@
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 20px;
-}
-
-.docs-topbar-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.docs-switcher {
-  display: inline-flex;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 2px;
-}
-
-.docs-switch-btn {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding: 4px 10px;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.docs-switch-btn:hover {
-  color: var(--brand-primary);
-}
-
-.docs-switch-btn.active {
-  background: var(--surface);
-  color: var(--brand-primary);
-  box-shadow: var(--shadow-sm);
 }
 
 .docs-topbar-actions {
@@ -157,12 +113,12 @@
 
 .docs-sidebar {
   position: sticky;
-  top: 90px;
+  top: 20px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 18px 16px;
-  max-height: calc(100vh - 110px);
+  max-height: calc(100vh - 40px);
   overflow-y: auto;
 }
 
@@ -250,7 +206,7 @@
 
 .markdown-body h2,
 .markdown-body h3 {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 24px;
 }
 
 .markdown-body p,
@@ -362,6 +318,17 @@
 
 .docs-main.docs-dark .markdown-body .mermaid {
   background: #17110E;
+}
+
+.docs-main.docs-dark ~ .scroll-top-btn {
+  background: #1E1612;
+  border-color: #4A382F;
+  color: #E8A87C;
+}
+
+.docs-main.docs-dark ~ .scroll-top-btn:hover {
+  background: #2A1F1A;
+  border-color: #C68B59;
 }
 
 .docs-loading {
