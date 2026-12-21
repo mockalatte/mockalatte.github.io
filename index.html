@@ -71,7 +71,6 @@
       </a>
 
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#why">Overview</a>
         <a href="#features">Features</a>
         <a href="#preview">Preview</a>
         <a href="#how-it-works">How It Works</a>
@@ -94,7 +93,6 @@
     </div>
 
     <div id="mobileNav" class="mobile-nav">
-      <a href="#why">Overview</a>
       <a href="#features">Features</a>
       <a href="#preview">Preview</a>
       <a href="#how-it-works">How It Works</a>
@@ -109,7 +107,7 @@
         <div class="hero-center">
           <h1>Brew your mocks.<br><span class="accent">Ship without waiting.</span></h1>
           <p class="hero-sub">
-            Lightweight visual UI for <span class="hero-accent-word">WireMock</span>.
+            One workspace for all your API mocking.
           </p>
           <div class="hero-cta">
             <a href="#quick-start" class="btn btn-primary">Get Started</a>
@@ -125,89 +123,31 @@
               </svg>
             </a>
           </div>
-          <div class="hero-highlights">
-            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Multi-port isolation</span>
-            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Dynamic JSON</span>
-            <span class="hero-pill"><span class="hero-pill-check" aria-hidden="true">&#10003;</span> Built-in Playground &amp; Logs</span>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="hero-pillar">
+            <h3>Contract-first</h3>
+            <p>Build against agreed JSON contracts while upstream services are still in progress.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY MOCKALATTE -->
-    <section id="why" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-eyebrow">Overview</span>
-          <h2>One workspace for all your API mocking</h2>
-        </div>
-
-        <div class="overview-grid">
-          <article class="overview-panel">
-            <h3>Ship faster without external dependencies</h3>
-            <ul class="compare-list">
-              <li>Build against agreed JSON contracts while upstream services are still in progress.</li>
-              <li>Mock third-party APIs that don't provide a sandbox or dev environment.</li>
-              <li>Simulate error responses, timeouts, and fixed delays without touching application code.</li>
-            </ul>
-          </article>
-
-          <div class="overview-visual" aria-label="Mockalatte workspace capabilities illustration">
-            <svg viewBox="19 17 442 236" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
-              <!-- Window Frame -->
-              <rect x="20" y="18" width="440" height="234" rx="12" fill="#FFFFFF" stroke="#D5C9BE" stroke-width="1.5"/>
-              <rect x="20" y="18" width="440" height="32" rx="12" fill="#491701"/>
-              <rect x="20" y="38" width="440" height="12" fill="#491701"/>
-              <circle cx="38" cy="34" r="4" fill="#C68B59"/>
-              <circle cx="52" cy="34" r="4" fill="#E8A87C" fill-opacity="0.65"/>
-              <circle cx="66" cy="34" r="4" fill="#FAF8F6" fill-opacity="0.4"/>
-              <text x="84" y="38" fill="#FAF8F6" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Mockalatte Workspace</text>
-              <text x="444" y="38" text-anchor="end" fill="#E8A87C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">:9090</text>
-
-              <!-- Row 1: Auth Service -->
-              <rect x="36" y="64" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
-              <rect x="48" y="75" width="38" height="22" rx="5" fill="#E6F4EE"/>
-              <text x="67" y="90" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GET</text>
-              <text x="96" y="83" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Auth Service</text>
-              <text x="96" y="99" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9001 · /api/auth/me</text>
-              <rect x="378" y="75" width="54" height="22" rx="5" fill="#E6F4EE"/>
-              <text x="405" y="90" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">200 OK</text>
-
-              <!-- Row 2: Partner Sandbox -->
-              <rect x="36" y="116" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
-              <rect x="48" y="127" width="38" height="22" rx="5" fill="#E6F4EE"/>
-              <text x="67" y="142" text-anchor="middle" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GET</text>
-              <text x="96" y="135" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Partner Sandbox</text>
-              <text x="96" y="151" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9002 · /v1/rates</text>
-              <rect x="372" y="127" width="60" height="22" rx="5" fill="#FEF3C7"/>
-              <text x="402" y="142" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2s delay</text>
-
-              <!-- Row 3: Payment Gateway -->
-              <rect x="36" y="168" width="408" height="44" rx="8" fill="#F5EFEA" stroke="#E6DFD8"/>
-              <rect x="48" y="179" width="38" height="22" rx="5" fill="#EFF6FF"/>
-              <text x="67" y="194" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">POST</text>
-              <text x="96" y="187" fill="#1F1A17" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">Payment Gateway</text>
-              <text x="96" y="203" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">:9003 · /v1/charge</text>
-              <rect x="376" y="179" width="56" height="22" rx="5" fill="#FEE2E2"/>
-              <text x="404" y="194" text-anchor="middle" fill="#B91C1C" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">500 Err</text>
-
-              <!-- Bottom Bar: Playground & Logs -->
-              <line x1="36" y1="223" x2="444" y2="223" stroke="#E6DFD8"/>
-              <text x="38" y="240" fill="#491701" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">API Playground</text>
-              <text x="122" y="240" fill="#6B615A" font-family="JetBrains Mono, monospace" font-size="9.5">· Copy cURL</text>
-              <text x="442" y="240" text-anchor="end" fill="#1E6F50" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">Logs: MATCHED</text>
-            </svg>
+          <div class="hero-pillar">
+            <h3>No sandbox needed</h3>
+            <p>Mock third-party APIs that don't provide a dev environment.</p>
+          </div>
+          <div class="hero-pillar">
+            <h3>One-click edge cases</h3>
+            <p>Simulate errors, timeouts, and fixed delays without touching app code.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FEATURES -->
-    <section id="features" class="section">
+    <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">What's Inside</span>
-          <h2>Everything you need to run mocks</h2>
+          <h2>Built for everyday API mocking</h2>
         </div>
 
         <div class="bento-grid">
@@ -251,7 +191,7 @@
     </section>
 
     <!-- WORKSPACE PREVIEW -->
-    <section id="preview" class="section section-alt">
+    <section id="preview" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Preview</span>
@@ -282,7 +222,7 @@
 
           <!-- PANE 2: API PLAYGROUND -->
           <div class="preview-pane" data-preview-pane="playground">
-            <p class="preview-caption">Test endpoints right from the slide-over Playground drawer, copy ready-to-run cURL commands, and jump straight to the matched mock rule.</p>
+            <p class="preview-caption">Send test requests from the slide-over drawer and inspect the live response without leaving the editor.</p>
             <div class="preview-shot-wrap">
               <img
                 src="./assets/img/screenshot-playground.png"
@@ -310,7 +250,7 @@
     </section>
 
     <!-- HOW IT WORKS -->
-    <section id="how-it-works" class="section">
+    <section id="how-it-works" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Workflow</span>
@@ -340,7 +280,7 @@
     </section>
 
     <!-- QUICK START & TECH STACK -->
-    <section id="quick-start" class="section section-alt">
+    <section id="quick-start" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Quick Start</span>
@@ -449,7 +389,7 @@ mvn spring-boot:run</pre>
     </section>
 
     <!-- DOCUMENTATION -->
-    <section id="docs" class="section">
+    <section id="docs" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">Documentation</span>
@@ -487,17 +427,30 @@ mvn spring-boot:run</pre>
     </section>
 
     <!-- BOTTOM CTA -->
-    <section class="section section-alt">
+    <section class="cta-strip-section">
       <div class="container">
-        <div class="cta-box">
-          <h2>Start mocking without the boilerplate.</h2>
-          <p>Download the latest release or run via Docker, and serve your first mock port in under a minute.</p>
-          <div class="cta-actions">
+        <div class="cta-strip">
+          <div>
+            <h2>Start mocking without the boilerplate.</h2>
+            <p>Download the latest release or run via Docker in under a minute.</p>
+          </div>
+          <div class="cta-strip-actions">
             <a href="https://github.com/singgihcperdana/mockalatte/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
               </svg>
               <span>Get Mockalatte</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+            <a href="https://github.com/singgihcperdana/mockalatte/pkgs/container/mockalatte" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.98 11.08h2.12v-2.1h-2.12zm-2.92 0h2.12v-2.1h-2.12zm-2.93 0h2.12v-2.1H8.13zm-2.93 0h2.12v-2.1H5.2zm2.93-2.86h2.12v-2.1H8.13zm2.93 0h2.12v-2.1h-2.12zm0-2.86h2.12v-2.1h-2.12zm10.8 6.5c-.55-.36-1.8-.49-2.77-.3-.12-.92-.66-1.72-1.45-2.32l-.29-.21-.21.29c-.42.58-.55 1.38-.42 2.13.07.38.22.74.44 1.05-.42.23-.96.36-1.57.36H2.15l-.05.33c-.17 1.15.01 2.31.49 3.35.56 1.2 1.47 2.08 2.66 2.55 1.07.42 2.36.56 3.72.43 2.06-.2 3.97-1.08 5.45-2.51 1.22-1.18 2.06-2.66 2.47-4.27.14.01.29.02.45.02.98 0 1.85-.39 2.37-1.11l.13-.19-.21-.14z"/>
+              </svg>
+              <span>Docker Image</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                 <polyline points="15 3 21 3 21 9"></polyline>
