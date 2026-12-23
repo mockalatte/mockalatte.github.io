@@ -75,7 +75,6 @@
 
   bindCopyButton('copyDockerCmdBtn', 'quickDockerCmd', 'Copy command');
   bindCopyButton('copyJarCmdBtn', 'quickJarCmd', 'Copy command');
-  bindCopyButton('copyQuickStartBtn', 'quickStartCmd', 'Copy command');
 
   // Scroll to top shortcut
   const scrollTopBtn = document.getElementById('scrollTopBtn');
